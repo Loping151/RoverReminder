@@ -24,6 +24,20 @@ class BattlePassData(BaseModel):
     total: int
 
 
+class TowerData(BaseModel):
+    name: str
+    cur: int
+    total: int
+    refreshTimeStamp: int
+
+
+class SlashTowerData(BaseModel):
+    name: str
+    cur: int
+    total: int
+    refreshTimeStamp: int
+
+
 class DailyData(BaseModel):
     gameId: int
     userId: int
@@ -35,6 +49,8 @@ class DailyData(BaseModel):
     energyData: EnergyData
     livenessData: LivenessData
     battlePassData: List[BattlePassData]
+    towerData: Optional[TowerData] = None
+    slashTowerData: Optional[SlashTowerData] = None
 
 
 class AccountBaseInfo(BaseModel):
