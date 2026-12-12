@@ -4,7 +4,9 @@ from sqlmodel import Field, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql import and_, or_
 
-from gsuid_core.utils.database.base_models import BaseBotIDModel, with_session
+from gsuid_core.utils.database.base_models import BaseBotIDModel
+
+from ._session import with_read_session
 
 T_WavesUserActivity = TypeVar("T_WavesUserActivity", bound="WavesUserActivity")
 
@@ -20,7 +22,7 @@ class WavesUserActivity(BaseBotIDModel, table=True):
     last_active_time: Optional[int] = Field(default=None, title="最后活跃时间")
 
     @classmethod
-    @with_session
+    @with_read_session
     async def get_user_last_active_time(
         cls: Type[T_WavesUserActivity],
         session: AsyncSession,
@@ -52,7 +54,7 @@ class WavesUserActivity(BaseBotIDModel, table=True):
         return legacy.last_active_time if legacy else None
 
     @classmethod
-    @with_session
+    @with_read_session
     async def is_user_active(
         cls: Type[T_WavesUserActivity],
         session: AsyncSession,

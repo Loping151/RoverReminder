@@ -7,8 +7,9 @@ from sqlalchemy.sql import and_
 
 from gsuid_core.server import on_core_start
 from gsuid_core.logger import logger
-from gsuid_core.utils.database.base_models import Bind, User, BaseModel, with_session
+from gsuid_core.utils.database.base_models import Bind, User, BaseModel
 
+from ._session import with_read_session, with_session
 from .auto_migrate import auto_add_missing_columns
 
 T_WavesBind = TypeVar("T_WavesBind", bound="WavesBind")
@@ -47,7 +48,7 @@ class WavesUser(User, table=True):
         return True
 
     @classmethod
-    @with_session
+    @with_read_session
     async def select_waves_user(
         cls: Type[T_WavesUser],
         session: AsyncSession,
@@ -69,7 +70,7 @@ class WavesUser(User, table=True):
         return data[0] if data else None
 
     @classmethod
-    @with_session
+    @with_read_session
     async def select_data_by_cookie(
         cls: Type[T_WavesUser], session: AsyncSession, cookie: str
     ) -> Optional[T_WavesUser]:
@@ -79,7 +80,7 @@ class WavesUser(User, table=True):
         return data[0] if data else None
 
     @classmethod
-    @with_session
+    @with_read_session
     async def select_data_by_cookie_and_uid(
         cls: Type[T_WavesUser],
         session: AsyncSession,
@@ -317,7 +318,7 @@ class WavesStaminaRecord(BaseModel, table=True):
         return True
 
     @classmethod
-    @with_session
+    @with_read_session
     async def get_record(
         cls: Type[T_WavesStaminaRecord],
         session: AsyncSession,
@@ -338,7 +339,7 @@ class WavesStaminaRecord(BaseModel, table=True):
         return record
 
     @classmethod
-    @with_session
+    @with_read_session
     async def get_all_records(
         cls: Type[T_WavesStaminaRecord],
         session: AsyncSession,
