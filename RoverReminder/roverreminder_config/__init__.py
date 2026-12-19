@@ -1,12 +1,13 @@
 import re
 
-from core_kuro.api import WavesBind, WavesStaminaRecord, kuro_api as waves_api, login_command
+from core_kuro.api import WavesBind, WavesStaminaRecord, login_command
 
 from gsuid_core.sv import SV, get_plugin_available_prefix
 from gsuid_core.bot import Bot
 from gsuid_core.logger import logger
 from gsuid_core.models import Event
 
+from ..utils.api import waves_api
 from ..utils.util import hide_uid, get_hide_uid_pref
 from .roverreminder_config import RoverReminderConfig
 

@@ -1,5 +1,17 @@
-from core_kuro.api import kuro_api as waves_api
-from core_kuro.api import KuroApiResp
+from typing import ClassVar
+
+from core_kuro.api import KuroApi, KuroApiResp
 from .model import DailyData, AccountBaseInfo
+
+
+class ReminderResp(KuroApiResp):
+    notify_master: ClassVar[bool] = False
+
+
+class ReminderApi(KuroApi):
+    resp_model = ReminderResp
+
+
+waves_api = ReminderApi()
 
 __all__ = ["waves_api", "KuroApiResp", "DailyData", "AccountBaseInfo"]

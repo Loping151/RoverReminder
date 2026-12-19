@@ -3,12 +3,13 @@ import asyncio
 from typing import Dict, Optional
 from datetime import datetime
 
-from core_kuro.api import KuroApiResp, WavesUserActivity, WavesStaminaRecord, kuro_api as waves_api
+from core_kuro.api import KuroApiResp, WavesUserActivity, WavesStaminaRecord
 
 from gsuid_core.aps import scheduler
 from gsuid_core.logger import logger
 from gsuid_core.models import Event
 
+from ..utils.api import waves_api
 from ..utils.api.model import DailyData, AccountBaseInfo
 from ..utils.mail_logger import get_mail_logger
 from ..utils.status_store import record_fail, record_success
