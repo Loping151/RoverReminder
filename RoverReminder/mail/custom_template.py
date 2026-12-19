@@ -157,14 +157,7 @@ QUOTES = [
 ]
 
 
-def _try_import_wwuid_draw():
-    try:
-        from plugins.XutheringWavesUID.XutheringWavesUID.wutheringwaves_stamina.draw_waves_stamina import (
-            _draw_stamina_img,
-        )
-        return _draw_stamina_img
-    except Exception:
-        return None
+from core_kuro.api import config as kuro_config
 
 
 async def _render_xwuid_image(
@@ -174,7 +167,7 @@ async def _render_xwuid_image(
     bot_id: str,
     bot_self_id: str,
 ) -> Optional[str]:
-    draw_func = _try_import_wwuid_draw()
+    draw_func = kuro_config.stamina
     if not draw_func or daily_info is None or account_info is None:
         return None
 

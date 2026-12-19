@@ -1,39 +1,3 @@
-import random
-import string
-
-import httpx
-
-
-async def get_public_ip(host: str = "127.127.127.127") -> str:
-    try:
-        async with httpx.AsyncClient() as client:
-            r = await client.get("https://event.kurobbs.com/event/ip", timeout=4)
-            return r.text
-    except Exception:
-        pass
-
-    try:
-        async with httpx.AsyncClient() as client:
-            r = await client.get("https://api.ipify.org/?format=json", timeout=4)
-            return r.json()["ip"]
-    except Exception:
-        pass
-
-    try:
-        async with httpx.AsyncClient() as client:
-            r = await client.get("https://httpbin.org/ip", timeout=4)
-            return r.json()["origin"]
-    except Exception:
-        pass
-
-    return host
-
-
-def generate_random_string(length: int = 32) -> str:
-    characters = string.ascii_letters + string.digits + string.punctuation
-    return "".join(random.choice(characters) for _ in range(length))
-
-
 def hide_uid(uid, user_pref: str = "") -> str:
     """user_pref: 该 uid 对应 WavesUser.hide_uid_self_value, 由 caller 传入。
 
@@ -55,7 +19,7 @@ def hide_uid(uid, user_pref: str = "") -> str:
 async def get_hide_uid_pref(uid: str, user_id: str, bot_id: str) -> str:
     """读 WavesUser.hide_uid_self_value, 没绑定就回空 (走全局 HideUid)。"""
     from .constants import WAVES_GAME_ID
-    from .database.models import WavesUser
+    from core_kuro.api import WavesUser
 
     try:
         user = await WavesUser.select_waves_user(

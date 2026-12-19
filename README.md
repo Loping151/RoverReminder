@@ -11,15 +11,16 @@
 ├── gsuid_core
 │   ├── gsuid_core
 │   │   ├── plugins
-│   │   │   ├── XutheringWavesUID
+│   │   │   ├── core_kuro
 │   │   │   ├── RoverReminder
 
 
 cd gsuid_core/gsuid_core/plugins
+git clone https://github.com/Loping151/core_kuro.git
 git clone --depth=1 https://github.com/Loping151/RoverReminder
 ```
 
-依赖：XutheringWavesUID 及其数据表
+依赖 [core_kuro](https://github.com/Loping151/core_kuro)。账号可通过鸣潮、战双或 RoverSign 绑定，安装 XutheringWavesUID 后可复用体力图。
 
 ## 邮件配置
 

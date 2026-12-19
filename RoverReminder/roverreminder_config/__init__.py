@@ -1,13 +1,13 @@
 import re
 
+from core_kuro.api import WavesBind, WavesStaminaRecord, kuro_api as waves_api, login_command
+
+from gsuid_core.sv import SV, get_plugin_available_prefix
 from gsuid_core.bot import Bot
 from gsuid_core.logger import logger
 from gsuid_core.models import Event
-from gsuid_core.sv import SV, get_plugin_available_prefix
 
-from ..utils.util import get_hide_uid_pref, hide_uid
-from ..utils.database.models import WavesBind, WavesStaminaRecord
-from ..utils.api.requests import waves_api
+from ..utils.util import hide_uid, get_hide_uid_pref
 from .roverreminder_config import RoverReminderConfig
 
 sv_rover_reminder = SV("RoverReminder配置")
@@ -25,7 +25,7 @@ async def switch_push(bot: Bot, ev: Event):
         return await bot.send((" " if at_sender else "") + msg, at_sender)
     uid = await WavesBind.get_uid_by_game(ev.user_id, ev.bot_id)
     if uid is None:
-        msg = f"您还未绑定鸣潮特征码, 请使用【{PREFIX}绑定uid】完成绑定！"
+        msg = f"您还未绑定鸣潮特征码, 请使用{login_command()}完成绑定！"
         return await bot.send((" " if at_sender else "") + msg, at_sender)
 
     uid_show = hide_uid(uid, user_pref=await get_hide_uid_pref(uid, ev.user_id, ev.bot_id))
@@ -105,7 +105,7 @@ async def set_push_email(bot: Bot, ev: Event):
 
     uid = await WavesBind.get_uid_by_game(ev.user_id, ev.bot_id)
     if uid is None:
-        msg = f"您还未绑定鸣潮特征码, 请使用【{PREFIX}绑定uid】完成绑定！"
+        msg = f"您还未绑定鸣潮特征码, 请使用{login_command()}完成绑定！"
         return await bot.send((" " if at_sender else "") + msg, at_sender)
 
     uid_show = hide_uid(uid, user_pref=await get_hide_uid_pref(uid, ev.user_id, ev.bot_id))
@@ -148,7 +148,7 @@ async def set_push_threshold(bot: Bot, ev: Event):
 
     uid = await WavesBind.get_uid_by_game(ev.user_id, ev.bot_id)
     if uid is None:
-        msg = f"您还未绑定鸣潮特征码, 请使用【{PREFIX}绑定uid】完成绑定！"
+        msg = f"您还未绑定鸣潮特征码, 请使用{login_command()}完成绑定！"
         return await bot.send((" " if at_sender else "") + msg, at_sender)
 
     uid_show = hide_uid(uid, user_pref=await get_hide_uid_pref(uid, ev.user_id, ev.bot_id))
