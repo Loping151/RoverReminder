@@ -1,13 +1,20 @@
 import time
 import asyncio
-from typing import Dict, Optional
+from typing import Dict, List, Optional
 from datetime import datetime
 
+from sqlmodel import col, select
 from core_kuro.api import KuroApiResp, WavesUserActivity, WavesStaminaRecord
 
 from gsuid_core.aps import scheduler
 from gsuid_core.logger import logger
 from gsuid_core.models import Event
+from gsuid_core.utils.database.base_models import with_session
+
+try:
+    from gsuid_core.utils.database.base_models import with_read_session
+except ImportError:
+    with_read_session = with_session
 
 from ..utils.api import waves_api
 from ..utils.api.model import DailyData, AccountBaseInfo
@@ -17,6 +24,12 @@ from ..roverreminder_config.roverreminder_config import RoverReminderConfig
 
 mail_logger = get_mail_logger()
 _check_lock = asyncio.Lock()
+
+
+@with_read_session
+async def _get_push_records(cls, session) -> List[WavesStaminaRecord]:
+    result = await session.execute(select(cls).where(col(cls.stamina_push_switch) == "on"))
+    return list(result.scalars().all())
 
 
 async def process_uid(uid, ev):
@@ -86,9 +99,6 @@ def _should_try_send(record: WavesStaminaRecord, threshold: int, now_ts: int) ->
 
 async def _handle_record(record: WavesStaminaRecord, threshold_default: int, now_ts: int) -> None:
     if not record.uid:
-        return
-    if record.stamina_push_switch != "on":
-        logger.debug(f"[体力推送·推送] 跳过 uid={record.uid}：推送未开启")
         return
     if not record.user_email:
         logger.debug(f"[体力推送·推送] 跳过 uid={record.uid}：未设置邮箱")
@@ -239,7 +249,7 @@ async def roverreminder_check_task():
             logger.debug("[体力推送·推送] 定时检查跳过：体力推送未开启")
             return
         try:
-            records = await WavesStaminaRecord.get_all_records()
+            records = await _get_push_records(WavesStaminaRecord)
         except Exception:
             logger.exception("[体力推送·推送] 查询体力记录失败")
             return
