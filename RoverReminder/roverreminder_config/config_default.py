@@ -14,6 +14,17 @@ CONFIG_DEFAULT: Dict[str, GSC] = {
         230,
         240,
     ),
+    "EnableTaskPush": GsBoolConfig(
+        "开启任务提醒",
+        "每天定时检查活跃度、周本、深塔、海墟，有未完成项时向已开启体力推送的用户发送邮件",
+        False,
+    ),
+    "TaskPushHour": GsIntConfig(
+        "任务提醒时间",
+        "每天几点检查（0~23）",
+        22,
+        23,
+    ),
     "ActiveUserDays": GsIntConfig(
         "活跃账号认定天数",
         "在此天数内有使用记录的账号才进行推送",
